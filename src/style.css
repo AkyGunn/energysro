@@ -378,6 +378,33 @@ html { scroll-behavior: smooth; }
   text-align: center;
 }
 .info-page { min-height: 65vh; background: #f5f5ee; }
+.info-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.info-details > div {
+  padding: 20px 24px;
+  border: 1px solid #dce4dc;
+  border-radius: 8px;
+  background: #fff;
+}
+.info-details dt {
+  color: #52745f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.info-details dd {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+}
+.info-details a:hover { color: #315844; text-decoration: underline; }
 .back-link { display: inline-block; margin-top: 30px; font-weight: 700; color: #315844; }
 .site-footer { padding: 30px 0; background: #14242c; color: white; }
 .footer-inner, .site-footer nav { display: flex; align-items: center; gap: 24px; }

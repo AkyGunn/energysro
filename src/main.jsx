@@ -21,8 +21,8 @@ function Arrow({ direction = 'right' }) {
 
 function Brand({ following = false }) {
   return (
-    <a className={following ? 'brand brand-following' : 'brand'} href={base} aria-label="energysro, domů">
-      <span>energy<span className="brand-accent">sro</span></span>
+    <a className={following ? 'brand brand-following' : 'brand'} href={base} aria-label="On Solar Energy s.r.o., domů">
+      <span>on <span className="brand-accent">solar</span></span>
       <Bolt />
     </a>
   );
@@ -234,9 +234,26 @@ function InformationPage({ page }) {
   return (
     <main className="section info-page">
       <div className="content-width overview-copy">
-        <div className="section-label">energysro</div>
+        <div className="section-label">On Solar Energy s.r.o.</div>
         <h1>{isAbout ? 'Kdo jsme' : 'Kontakt'}</h1>
-        <p>{isAbout ? about : 'Kontaktní údaje budou doplněny.'}</p>
+        {isAbout && <p>{about}</p>}
+        <dl className="info-details">
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:jiri.polivka@pwe-in.cz">jiri.polivka@pwe-in.cz</a></dd>
+          </div>
+          {isAbout ? (
+            <div>
+              <dt>Web</dt>
+              <dd><a href="https://www.pwe-in.cz" target="_blank" rel="noreferrer">www.pwe-in.cz</a></dd>
+            </div>
+          ) : (
+            <div>
+              <dt>Telefon</dt>
+              <dd><a href="tel:+420776518000">+420 776 518 000</a></dd>
+            </div>
+          )}
+        </dl>
         <a className="back-link" href={base}>← Zpět na úvod</a>
       </div>
     </main>
@@ -247,7 +264,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="content-width footer-inner">
-        <strong>energysro</strong>
+        <strong>On Solar Energy s.r.o.</strong>
         <nav aria-label="Navigace v zápatí">
           <a href="#/o-nas">O nás</a><a href="#sluzby">Služby</a><a href="#/kontakt">Kontakt</a>
         </nav>
@@ -272,7 +289,7 @@ function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    document.title = page === 'about' ? 'O nás | energysro' : page === 'contact' ? 'Kontakt | energysro' : 'energysro';
+    document.title = page === 'about' ? 'O nás | On Solar Energy s.r.o.' : page === 'contact' ? 'Kontakt | On Solar Energy s.r.o.' : 'On Solar Energy s.r.o.';
   }, [hash, page]);
   return (
     <>
